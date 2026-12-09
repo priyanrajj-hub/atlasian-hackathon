@@ -25,14 +25,14 @@ import {
   generateDeliveryReportAction,
   investigateIssueAction,
   logDecisionAction,
-} from '../src/index.js';
+} from '../src/index';
 import {
   generateDeliveryReportContext,
   getProjectIntelligence,
   investigateIssueContext,
-} from '../src/services/intelligenceOrchestrator.js';
-import { clearMemoryStoreForTests, saveSettings } from '../src/services/storageService.js';
-import { fetchTeamworkGraphInsights } from '../src/services/teamworkGraphService.js';
+} from '../src/services/intelligenceOrchestrator';
+import { clearMemoryStoreForTests, saveSettings } from '../src/services/storageService';
+import { fetchTeamworkGraphInsights } from '../src/services/teamworkGraphService';
 
 describe('orchestrator, Rovo actions, MCP tools & Teamwork Graph', () => {
   beforeEach(() => {

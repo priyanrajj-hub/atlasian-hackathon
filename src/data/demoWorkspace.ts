@@ -3,7 +3,7 @@ import type {
   DecisionRecord,
   JiraIssueSummary,
   TeamworkGraphInsights,
-} from '../types/domain.js';
+} from '../types/domain';
 
 function daysAgoIso(days: number): string {
   const date = new Date(Date.now() - days * 24 * 60 * 60 * 1000);

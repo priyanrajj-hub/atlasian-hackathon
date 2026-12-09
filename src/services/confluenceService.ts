@@ -1,6 +1,6 @@
 import api, { route } from '@forge/api';
-import type { ConfluenceDocSummary } from '../types/domain.js';
-import { sanitizeUntrustedText } from '../utils/security.js';
+import type { ConfluenceDocSummary } from '../types/domain';
+import { sanitizeUntrustedText } from '../utils/security';
 
 const ISSUE_REF_REGEX = /\b[A-Z][A-Z0-9_]{1,14}-\d{1,7}\b/g;
 

@@ -3,7 +3,7 @@ import {
   DEMO_ISSUES,
   DEMO_PROJECT_KEY,
   DEMO_PROJECT_NAME,
-} from '../data/demoWorkspace.js';
+} from '../data/demoWorkspace';
 import type {
   ConfluenceDocSummary,
   DataMode,
@@ -14,7 +14,7 @@ import type {
   IssueContextReport,
   JiraIssueSummary,
   ProjectIntelligenceReport,
-} from '../types/domain.js';
+} from '../types/domain';
 import {
   assertWriteAuthorized,
   sanitizeUntrustedText,
@@ -24,31 +24,31 @@ import {
   validatePageId,
   validateProjectKey,
   validateSearchQuery,
-} from '../utils/security.js';
-import { fetchConfluencePageById, searchConfluencePages } from './confluenceService.js';
-import { computeDeliveryConfidence } from './confidenceEngine.js';
+} from '../utils/security';
+import { fetchConfluencePageById, searchConfluencePages } from './confluenceService';
+import { computeDeliveryConfidence } from './confidenceEngine';
 import {
   detectDecisionConflicts,
   detectProposedChangeConflicts,
   matchDecisionsForIssue,
   searchDecisions,
-} from './decisionEngine.js';
-import { analyzeDependencies } from './dependencyEngine.js';
+} from './decisionEngine';
+import { analyzeDependencies } from './dependencyEngine';
 import {
   createJiraMitigationIssue,
   fetchJiraIssue,
   fetchJiraProjectIssues,
   fetchJiraProjects,
   type JiraProjectSummary,
-} from './jiraService.js';
-import { analyzeEngineeringRisks } from './riskEngine.js';
+} from './jiraService';
+import { analyzeEngineeringRisks } from './riskEngine';
 import {
   getSettings,
   listDecisions,
   recordAuditEntry,
   saveDecision,
-} from './storageService.js';
-import { fetchTeamworkGraphInsights } from './teamworkGraphService.js';
+} from './storageService';
+import { fetchTeamworkGraphInsights } from './teamworkGraphService';
 
 export interface ExecutionContext {
   accountId?: string;

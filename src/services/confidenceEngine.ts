@@ -3,7 +3,7 @@ import type {
   DeliveryConfidenceReport,
   EngineeringRisk,
   RiskCategory,
-} from '../types/domain.js';
+} from '../types/domain';
 
 interface RuleSpec {
   category: RiskCategory;

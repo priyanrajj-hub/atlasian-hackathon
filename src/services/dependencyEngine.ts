@@ -4,7 +4,7 @@ import type {
   DependencyNode,
   EvidenceSource,
   JiraIssueSummary,
-} from '../types/domain.js';
+} from '../types/domain';
 
 function issueToNode(issue: JiraIssueSummary): DependencyNode {
   return {

@@ -1,6 +1,6 @@
 import api, { route } from '@forge/api';
-import type { JiraIssueLink, JiraIssueSummary } from '../types/domain.js';
-import { sanitizeUntrustedText } from '../utils/security.js';
+import type { JiraIssueLink, JiraIssueSummary } from '../types/domain';
+import { sanitizeUntrustedText } from '../utils/security';
 
 export interface JiraProjectSummary {
   key: string;

@@ -11,7 +11,7 @@ import {
   logEngineeringDecision,
   runInAppAgentAssistant,
   type ExecutionContext,
-} from './services/intelligenceOrchestrator.js';
+} from './services/intelligenceOrchestrator';
 import {
   getSettings,
   listAuditEntries,
@@ -19,8 +19,8 @@ import {
   saveDecision,
   saveSettings,
   seedDemoWorkspaceDecisions,
-} from './services/storageService.js';
-import { toSafeErrorMessage, validateIssueKey } from './utils/security.js';
+} from './services/storageService';
+import { toSafeErrorMessage, validateIssueKey } from './utils/security';
 
 const resolver = new Resolver();
 

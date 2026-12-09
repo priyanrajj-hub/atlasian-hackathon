@@ -1,6 +1,6 @@
 import { kvs, WhereConditions } from '@forge/kvs';
-import { DEMO_DECISIONS, DEMO_PROJECT_KEY } from '../data/demoWorkspace.js';
-import type { AppSettings, DecisionRecord } from '../types/domain.js';
+import { DEMO_DECISIONS, DEMO_PROJECT_KEY } from '../data/demoWorkspace';
+import type { AppSettings, DecisionRecord } from '../types/domain';
 
 const DECISION_PREFIX = 'decision:';
 const SETTINGS_KEY = 'settings:app';

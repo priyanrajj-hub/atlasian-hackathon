@@ -1,11 +1,11 @@
 import api from '@forge/api';
-import { DEMO_TEAMWORK_GRAPH } from '../data/demoWorkspace.js';
+import { DEMO_TEAMWORK_GRAPH } from '../data/demoWorkspace';
 import type {
   EvidenceSource,
   TeamworkGraphInsights,
   TeamworkGraphWorkItem,
-} from '../types/domain.js';
-import { sanitizeUntrustedText } from '../utils/security.js';
+} from '../types/domain';
+import { sanitizeUntrustedText } from '../utils/security';
 
 const USER_ASSIGNED_WORK_QUERY = `
   query shipmind_userAssignedWork($userId: ID!) {

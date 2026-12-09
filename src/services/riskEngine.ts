@@ -5,7 +5,7 @@ import type {
   EngineeringRisk,
   EvidenceSource,
   JiraIssueSummary,
-} from '../types/domain.js';
+} from '../types/domain';
 
 export interface RiskAnalysisInput {
   issues: JiraIssueSummary[];

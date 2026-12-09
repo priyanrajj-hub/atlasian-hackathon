@@ -1,5 +1,5 @@
 app:
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/ef313fad-fcbf-45ab-9fe7-8e0fe6733c7e
   runtime:
     name: nodejs24.x
     memoryMB: 512
@@ -84,7 +84,8 @@ modules:
   rovo:agent:
     - key: shipmind-engineering-agent
       name: SHIPMIND Engineering Agent
-      description: Investigates Jira context, Confluence docs, technical decisions, risks, and dependencies.
+      description: Investigates Jira context, Confluence docs, technical decisions,
+        risks, and dependencies.
       prompt: |
         You are SHIPMIND AI, an evidence-based engineering context intelligence agent for Atlassian teams.
         Always retrieve real context from your available actions before answering.
@@ -92,7 +93,8 @@ modules:
         Never fabricate issues, decisions, or delivery probabilities.
         Explain how the Delivery Confidence score is computed from open blockers, dependency risks, stale docs, and decision conflicts.
         Only execute write actions (such as logging a decision or creating a follow-up issue) when the user explicitly requests it, and validate all inputs carefully.
-      followUpPrompt: Would you like me to investigate another issue, check decision conflicts, or generate a delivery report?
+      followUpPrompt: Would you like me to investigate another issue, check decision
+        conflicts, or generate a delivery report?
       conversationStarters:
         - Investigate context and blockers for a Jira issue
         - Analyze project risks and delivery confidence score
@@ -122,7 +124,9 @@ modules:
       name: Investigate Issue Context
       function: fn-investigate
       actionVerb: GET
-      description: Retrieves full engineering context for a Jira issue including summary, linked issues, Confluence docs, technical decisions, dependencies, and Teamwork Graph relationships.
+      description: Retrieves full engineering context for a Jira issue including
+        summary, linked issues, Confluence docs, technical decisions,
+        dependencies, and Teamwork Graph relationships.
       inputs:
         issueKey:
           title: Jira Issue Key
@@ -134,7 +138,9 @@ modules:
       name: Analyze Project Risk
       function: fn-analyze-risk
       actionVerb: GET
-      description: Analyzes a Jira project for blockers, unresolved dependencies, conflicting decisions, stale documentation, ownership gaps, and computes an explainable Delivery Confidence score.
+      description: Analyzes a Jira project for blockers, unresolved dependencies,
+        conflicting decisions, stale documentation, ownership gaps, and computes
+        an explainable Delivery Confidence score.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -146,36 +152,44 @@ modules:
       name: Find Related Decisions
       function: fn-find-decisions
       actionVerb: GET
-      description: Searches recorded technical decisions and detects potential conflicts with a topic, Jira issue key, or proposed implementation description.
+      description: Searches recorded technical decisions and detects potential
+        conflicts with a topic, Jira issue key, or proposed implementation
+        description.
       inputs:
         query:
           title: Search Query or Issue Key
           type: string
-          description: Topic, architecture keyword, or Jira issue key to match against decision memory.
+          description: Topic, architecture keyword, or Jira issue key to match against
+            decision memory.
           required: true
         proposedChange:
           title: Proposed Implementation Change
           type: string
-          description: Optional description of a new change to check for conflicts with existing decisions.
+          description: Optional description of a new change to check for conflicts with
+            existing decisions.
           required: false
 
     - key: explain-dependencies
       name: Explain Issue Dependencies
       function: fn-dependencies
       actionVerb: GET
-      description: Maps upstream blockers, downstream dependents, circular dependency risks, and cross-project links for a Jira issue or project.
+      description: Maps upstream blockers, downstream dependents, circular dependency
+        risks, and cross-project links for a Jira issue or project.
       inputs:
         targetKey:
           title: Issue or Project Key
           type: string
-          description: Jira issue key (e.g., ENG-101) or project key (e.g., ENG) to inspect dependencies.
+          description: Jira issue key (e.g., ENG-101) or project key (e.g., ENG) to
+            inspect dependencies.
           required: true
 
     - key: generate-delivery-report
       name: Generate Delivery Report
       function: fn-delivery-report
       actionVerb: GET
-      description: Generates a structured executive delivery intelligence report with confidence breakdown, top risks, decision summary, and recommended actions.
+      description: Generates a structured executive delivery intelligence report with
+        confidence breakdown, top risks, decision summary, and recommended
+        actions.
       inputs:
         projectKey:
           title: Jira Project Key
@@ -187,7 +201,8 @@ modules:
       name: Log Engineering Decision
       function: fn-log-decision
       actionVerb: CREATE
-      description: Records a structured architectural or engineering decision in SHIPMIND Decision Memory linked to a Jira issue or Confluence page.
+      description: Records a structured architectural or engineering decision in
+        SHIPMIND Decision Memory linked to a Jira issue or Confluence page.
       inputs:
         title:
           title: Decision Title
@@ -214,7 +229,8 @@ modules:
       name: Create Risk Mitigation Issue
       function: fn-create-task
       actionVerb: CREATE
-      description: Creates a Jira follow-up task in an authorized project to mitigate an identified delivery risk or resolve stale documentation.
+      description: Creates a Jira follow-up task in an authorized project to mitigate
+        an identified delivery risk or resolve stale documentation.
       inputs:
         projectKey:
           title: Jira Project Key

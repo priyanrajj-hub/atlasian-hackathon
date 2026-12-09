@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { DEMO_CONFLUENCE_DOCS, DEMO_DECISIONS, DEMO_ISSUES } from '../src/data/demoWorkspace.js';
-import { computeDeliveryConfidence } from '../src/services/confidenceEngine.js';
+import { DEMO_CONFLUENCE_DOCS, DEMO_DECISIONS, DEMO_ISSUES } from '../src/data/demoWorkspace';
+import { computeDeliveryConfidence } from '../src/services/confidenceEngine';
 import {
   detectDecisionConflicts,
   detectProposedChangeConflicts,
   matchDecisionsForIssue,
-} from '../src/services/decisionEngine.js';
-import { analyzeDependencies } from '../src/services/dependencyEngine.js';
-import { analyzeEngineeringRisks } from '../src/services/riskEngine.js';
-import type { JiraIssueSummary } from '../src/types/domain.js';
+} from '../src/services/decisionEngine';
+import { analyzeDependencies } from '../src/services/dependencyEngine';
+import { analyzeEngineeringRisks } from '../src/services/riskEngine';
+import type { JiraIssueSummary } from '../src/types/domain';
 
 describe('intelligence engines', () => {
   it('matches related decisions and detects opposing decision conflicts', () => {

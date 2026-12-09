@@ -9,7 +9,7 @@ import {
   validateIssueKey,
   validatePageId,
   validateProjectKey,
-} from '../src/utils/security.js';
+} from '../src/utils/security';
 
 describe('security & input validation', () => {
   it('validates and normalizes Jira issue keys', () => {

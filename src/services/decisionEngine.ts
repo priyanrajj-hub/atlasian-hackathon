@@ -3,7 +3,7 @@ import type {
   DecisionConflict,
   DecisionRecord,
   JiraIssueSummary,
-} from '../types/domain.js';
+} from '../types/domain';
 
 const STOP_WORDS = new Set([
   'the',
