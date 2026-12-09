@@ -1,0 +1,283 @@
+1
+00:00:00,100 --> 00:00:02,981
+Software teams rarely miss deadlines because of a lack of
+
+2
+00:00:02,993 --> 00:00:06,490
+tickets They miss deadlines because critical engineering context
+
+3
+00:00:06,526 --> 00:00:10,205
+is fragmented across Jira issues buried Confluence architecture
+
+4
+00:00:10,217 --> 00:00:14,098
+docs and silent technical decisions Meet SHIPMIND AI Your
+
+5
+00:00:14,110 --> 00:00:17,598
+team's collective intelligence one decision ahead Built natively
+
+6
+00:00:17,610 --> 00:00:21,812
+on Atlassian Forge for Codegeist 2026 SHIPMIND unifies Jira
+
+7
+00:00:21,824 --> 00:00:26,360
+Cloud REST APIs Confluence Cloud Forge Key-Value Storage a
+
+8
+00:00:26,371 --> 00:00:30,324
+Rovo Engineering Agent an Atlassian MCP Server and Teamwork
+
+9
+00:00:30,336 --> 00:00:33,431
+Graph curated queries into one explainable intelligence platform
+
+10
+00:00:34,233 --> 00:00:37,995
+Starting inside Jira on the Executive Delivery Overview SHIPMIND
+
+11
+00:00:38,043 --> 00:00:41,314
+immediately surfaces project health at a glance Here in the
+
+12
+00:00:41,326 --> 00:00:45,136
+SHIP workspace the Delivery Confidence Index stands at 37
+
+13
+00:00:45,148 --> 00:00:48,564
+out of 100 flagged as Critical Rather than presenting a
+
+14
+00:00:48,576 --> 00:00:52,469
+black-box AI guess SHIPMIND computes this score deterministically
+
+15
+00:00:52,481 --> 00:00:56,588
+from observed workspace signals open blockers deduct 24 points
+
+16
+00:00:56,850 --> 00:01:00,517
+conflicting architectural decisions deduct 15 dependency risks
+
+17
+00:01:00,529 --> 00:01:05,064
+deduct 8 stale Confluence documentation deducts 10 and ownership
+
+18
+00:01:05,076 --> 00:01:07,814
+gaps deduct 6 with a clear disclaimer that this is
+
+19
+00:01:07,826 --> 00:01:11,017
+an operational health index not a statistical probability
+
+20
+00:01:11,807 --> 00:01:14,962
+Switching to Project Intelligence reveals how SHIPMIND connects
+
+21
+00:01:14,974 --> 00:01:18,864
+organizational context At the top Teamwork Graph integration
+
+22
+00:01:18,876 --> 00:01:22,079
+queries curated GraphQL relationships across assigned Jira
+
+23
+00:01:22,091 --> 00:01:26,507
+work items recently viewed Confluence pages teams contributors
+
+24
+00:01:26,722 --> 00:01:30,162
+and open pull requests clearly reporting live versus fallback
+
+25
+00:01:30,174 --> 00:01:34,329
+mode Below every Jira issue is cross-referenced against Confluence
+
+26
+00:01:34,341 --> 00:01:38,805
+documentation freshness automatically flagging our 142-day-old
+
+27
+00:01:38,829 --> 00:01:42,114
+API Gateway Runbook as stale while linked tickets remain active
+
+28
+00:01:42,907 --> 00:01:47,217
+Let's investigate SHIP-101 unifying Edge Gateway OAuth2 token
+
+29
+00:01:47,229 --> 00:01:50,953
+validation SHIPMIND synthesizes an evidence-backed explanation
+
+30
+00:01:50,964 --> 00:01:54,512
+of why this task matters it unblocks two downstream deliverables
+
+31
+00:01:54,738 --> 00:01:57,643
+including the enterprise pilot launch while being blocked
+
+32
+00:01:57,655 --> 00:02:01,774
+upstream by SHIP-104 Every finding includes clickable source
+
+33
+00:02:01,786 --> 00:02:07,988
+pills an active conflict banner between DEC-002 and DEC-004
+
+34
+00:02:08,322 --> 00:02:11,905
+relevant Confluence ADRs and an interactive dependency topology
+
+35
+00:02:11,917 --> 00:02:12,517
+graph
+
+36
+00:02:13,089 --> 00:02:16,351
+In Decision Explorer teams capture architectural decisions
+
+37
+00:02:16,375 --> 00:02:19,682
+directly in installation-isolated Forge storage Watch what
+
+38
+00:02:19,694 --> 00:02:22,504
+happens when an engineer proposes storing a stateful Redis
+
+39
+00:02:22,516 --> 00:02:26,182
+session on every request SHIPMIND's Conflict Checker immediately
+
+40
+00:02:26,194 --> 00:02:31,015
+flags a critical contradiction against DEC-002 Stateless Edge
+
+41
+00:02:31,027 --> 00:02:35,254
+JWT Verification explaining the exact conflicting concepts
+
+42
+00:02:35,266 --> 00:02:38,861
+and citing the original ADR before incompatible code reaches
+
+43
+00:02:38,873 --> 00:02:39,473
+production
+
+44
+00:02:40,189 --> 00:02:43,475
+In Dependency Explorer SHIPMIND maps the complete critical
+
+45
+00:02:43,487 --> 00:02:49,487
+path from SHIP-104 through SHIP-101 and SHIP-102 to SHIP-106
+
+46
+00:02:49,689 --> 00:02:53,344
+while detecting prose dependency hints on SHIP-103 that lack
+
+47
+00:02:53,356 --> 00:02:57,556
+formal Jira links Moving to Risk Analysis every blocker decision
+
+48
+00:02:57,568 --> 00:03:00,985
+conflict stale doc and ownership gap can be filtered by
+
+49
+00:03:00,996 --> 00:03:04,318
+severity and converted into a tracked Jira mitigation task
+
+50
+00:03:04,330 --> 00:03:05,830
+with explicit permission checks
+
+51
+00:03:06,627 --> 00:03:10,008
+SHIPMIND also powers an official Atlassian Rovo Agent and
+
+52
+00:03:10,020 --> 00:03:16,199
+exposes five real tools over the rovo mcp module investigate_issue_context
+
+53
+00:03:16,568 --> 00:03:22,970
+analyze_project_risk find_related_decisions explain_dependencies
+
+54
+00:03:23,161 --> 00:03:28,137
+and generate_delivery_report When we ask why SHIP-101 is blocked
+
+55
+00:03:28,184 --> 00:03:32,601
+and which decisions conflict the agent executes find_related_decisions
+
+56
+00:03:32,613 --> 00:03:35,554
+on real backend data and returns structured evidence with
+
+57
+00:03:35,565 --> 00:03:37,042
+clickable source citations
+
+58
+00:03:37,841 --> 00:03:40,889
+Context intelligence also lives right where engineers work
+
+59
+00:03:41,232 --> 00:03:44,994
+Inside any Jira issue the SHIPMIND Context and Decisions issue
+
+60
+00:03:45,006 --> 00:03:48,410
+panel displays why the task matters active decision timelines
+
+61
+00:03:48,684 --> 00:03:52,279
+stale docs and a one-click Log Decision form On Confluence
+
+62
+00:03:52,291 --> 00:03:56,422
+pages the content byline surfaces page freshness linked architectural
+
+63
+00:03:56,434 --> 00:03:59,315
+decisions and Teamwork Graph contributors without leaving
+
+64
+00:03:59,327 --> 00:03:59,934
+the document
+
+65
+00:04:00,741 --> 00:04:04,670
+Finally SHIPMIND generates exportable Markdown and JSON Executive
+
+66
+00:04:04,682 --> 00:04:07,848
+Delivery Reports while Settings and Integrations enforces
+
+67
+00:04:07,860 --> 00:04:11,015
+least-privilege asUser permissions project write allowlists
+
+68
+00:04:11,206 --> 00:04:14,644
+prompt-injection sanitization and a persisted Security Audit
+
+69
+00:04:14,656 --> 00:04:18,822
+Log in Forge KVS Verified with automated backend and UI
+
+70
+00:04:18,834 --> 00:04:22,548
+integration tests and deployed live on Atlassian Forge SHIPMIND
+
+71
+00:04:22,560 --> 00:04:25,037
+AI keeps your engineering team one decision ahead

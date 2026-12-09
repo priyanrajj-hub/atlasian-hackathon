@@ -105,8 +105,10 @@ Whether testing on a fresh Atlassian developer site (with Demo Workspace fallbac
 
 ---
 
-## Documentation Index
+## Documentation & Demo Video
 
+- **Demo Video (1080p MP4 with AI Voiceover & Captions, 4m 25s):** [shipmind-ai-demo-1080p.mp4](docs/demo/shipmind-ai-demo-1080p.mp4)
+- **Subtitles / Captions (SRT):** [shipmind-ai-captions.srt](docs/demo/shipmind-ai-captions.srt)
 - [Architecture Guide](docs/ARCHITECTURE.md)
 - [Installation & Deployment Guide](docs/INSTALLATION_AND_DEPLOYMENT.md)
 - [Security & Least-Privilege Model](docs/SECURITY.md)
