@@ -4,6 +4,8 @@
 - **Name:** SHIPMIND AI
 - **Tagline:** Your team's collective intelligence. One decision ahead.
 - **Forge App ID:** `ari:cloud:ecosystem::app/ef313fad-fcbf-45ab-9fe7-8e0fe6733c7e`
+- **Atlassian Cloud Production Jira App:** https://one-atlas-mbrp.atlassian.net/jira/apps/ef313fad-fcbf-45ab-9fe7-8e0fe6733c7e/aec9648a-a61e-4833-85c6-219771a02199
+- **Interactive Web Preview (Vercel):** https://shipmind-ai-beta.vercel.app
 - **Repository:** https://github.com/priyanrajj-hub/atlasian-hackathon
 - **Demo Video (1080p MP4):** [docs/demo/shipmind-ai-demo-1080p.mp4](demo/shipmind-ai-demo-1080p.mp4)
 - **Captions (SRT):** [docs/demo/shipmind-ai-captions.srt](demo/shipmind-ai-captions.srt)

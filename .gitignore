@@ -8,5 +8,6 @@ coverage/
 .env.*
 *.log
 *.tsbuildinfo
+.vercel/
 .DS_Store
 Thumbs.db

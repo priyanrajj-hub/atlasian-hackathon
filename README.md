@@ -2,7 +2,36 @@
 
 **Your team's collective intelligence. One decision ahead.**
 
-SHIPMIND AI is an Atlassian Forge engineering context intelligence, Decision Memory, and delivery risk platform built for **Atlassian Codegeist 2026**. It connects fragmented knowledge across **Jira issues**, **Confluence pages**, **technical decisions**, **dependency graphs**, **Rovo Agents**, **Atlassian MCP**, and **Teamwork Graph** into evidence-backed engineering intelligence.
+SHIPMIND AI is an **Atlassian Forge** engineering context intelligence, Decision Memory, and delivery risk platform built for **Atlassian Codegeist 2026**. It connects fragmented knowledge across **Jira issues**, **Confluence pages**, **technical decisions**, **dependency graphs**, **Rovo Agents**, **Atlassian MCP**, and **Teamwork Graph** into evidence-backed engineering intelligence.
+
+---
+
+## Live Links & Demo Media
+
+| Resource | Link |
+|---|---|
+| **Atlassian Cloud App (Jira Production)** | https://one-atlas-mbrp.atlassian.net/jira/apps/ef313fad-fcbf-45ab-9fe7-8e0fe6733c7e/aec9648a-a61e-4833-85c6-219771a02199 |
+| **Atlassian Forge Developer Console & Distribution** | https://developer.atlassian.com/console/myapps/ef313fad-fcbf-45ab-9fe7-8e0fe6733c7e/manage/distribution |
+| **Interactive Web Preview (Vercel — 9-Screen Console)** | https://shipmind-ai-beta.vercel.app |
+| **Vercel Preview — Jira Issue Panel (`SHIP-101`)** | https://shipmind-ai-beta.vercel.app/?module=jira:issuePanel&issueKey=SHIP-101 |
+| **Vercel Preview — Confluence Byline (`ADR-002`)** | https://shipmind-ai-beta.vercel.app/?module=confluence:contentBylineItem&pageId=88001 |
+| **Demo Video (1080p MP4, AI Voiceover + Captions, 4m 25s)** | [shipmind-ai-demo-1080p.mp4](https://github.com/priyanrajj-hub/atlasian-hackathon/blob/main/docs/demo/shipmind-ai-demo-1080p.mp4) |
+| **Demo Video Subtitles (Word-Synced `.srt`)** | [shipmind-ai-captions.srt](https://github.com/priyanrajj-hub/atlasian-hackathon/blob/main/docs/demo/shipmind-ai-captions.srt) |
+| **GitHub Repository** | https://github.com/priyanrajj-hub/atlasian-hackathon |
+
+*(Note: The Vercel deployment serves the standalone React Custom UI in clearly labeled **Demo Workspace** mode so anyone can explore all 9 screens, Conflict Checker, Dependency Graph, and Rovo/MCP simulator without an Atlassian login. The full serverless Atlassian Forge backend runs natively on Atlassian Cloud via `manifest.yml`.)*
+
+---
+
+## Screenshots
+
+| Executive Delivery Overview | Issue Context Investigation (`SHIP-101`) |
+|---|---|
+| ![Overview Dashboard](docs/demo/gallery/01_overview_dashboard_3x2.png) | ![Issue Investigation](docs/demo/gallery/02_issue_investigation_3x2.png) |
+
+| Decision Memory & Conflict Checker | Rovo Engineering Agent & Atlassian MCP |
+|---|---|
+| ![Decision Explorer](docs/demo/gallery/03_decision_conflict_3x2.png) | ![Rovo Agent & MCP](docs/demo/gallery/04_rovo_mcp_console_3x2.png) |
 
 ---
 
@@ -17,7 +46,7 @@ SHIPMIND AI is an Atlassian Forge engineering context intelligence, Decision Mem
    - Computes a transparent `0–100` operational health index (`Healthy`, `Watch`, `At Risk`, `Critical`) with explicit category deductions and weights—never presented as a statistically validated forecast.
 4. **Decision Memory & Conflict Detection (`confluence:contentBylineItem` & `jira:issuePanel`)**
    - Stores structured architectural decisions (`@forge/kvs`) linked to Jira issues and Confluence pages.
-   - Detects opposing architectural choices (e.g. stateless JWT vs. stateful Redis session lookup) and flags proposed changes that contradict accepted decisions.
+   - Detects opposing architectural choices (e.g., stateless JWT vs. stateful Redis session lookup) and flags proposed changes that contradict accepted decisions.
 5. **Rovo Engineering Agent (`rovo:agent` + `action`)**
    - Native Rovo Agent backed by 7 validated Forge `action` modules (5 read-only intelligence actions + 2 permission-guarded write actions).
 6. **Atlassian MCP Server (`rovo:mcp`)**
@@ -65,7 +94,7 @@ npm --prefix static/shipmind-ui install
 # 3. Validate Forge manifest against @forge/manifest
 npm run validate:manifest
 
-# 4. Run unit & integration tests (Vitest)
+# 4. Run unit & integration tests (Vitest: 16/16 passing)
 npm test
 
 # 5. Run TypeScript checks, ESLint, and production builds
@@ -75,13 +104,11 @@ npm run build
 ```
 
 ### Local UI Preview (No Atlassian Site Required)
-You can preview all 9 Enterprise Console screens locally using the clearly labeled Demo Workspace (`SHIP` — ShipMind Core Platform):
-
 ```bash
 npm run dev:ui
 ```
 
-Open the printed localhost URL. You can also append `?module=jira:issuePanel&issueKey=SHIP-101` or `?module=confluence:contentBylineItem&pageId=88001` to preview the embedded Jira Issue Panel and Confluence Byline views.
+Open the printed localhost URL. Append `?module=jira:issuePanel&issueKey=SHIP-101` or `?module=confluence:contentBylineItem&pageId=88001` to preview the embedded Jira Issue Panel and Confluence Byline views.
 
 ---
 
@@ -95,7 +122,7 @@ See [docs/INSTALLATION_AND_DEPLOYMENT.md](docs/INSTALLATION_AND_DEPLOYMENT.md) f
 
 Whether testing on a fresh Atlassian developer site (with Demo Workspace fallback enabled in **Settings & Integrations**) or with live Jira/Confluence projects:
 
-1. Open **Apps → SHIPMIND AI** in Jira (`jira:globalPage`).
+1. Open **Apps → SHIPMIND AI** in Jira (`jira:globalPage`), or select **`SHIP — ShipMind Core Platform (Demo Workspace)`** in the **Workspace Project** dropdown.
 2. Review the **Overview Dashboard** (`Delivery Confidence`, `Open Blockers`, `Decision Conflicts`, `Stale Confluence Docs`).
 3. Click **Investigate `SHIP-101`** (or enter any live Jira issue key on your site) to view *Why This Task Matters*, Confluence links, Decision Memory, and Dependency Topology.
 4. Open **Decision Explorer** and enter `Store stateful Redis session on every request` into **Conflict Check Against Proposed Implementation** to see `DEC-002` conflict detection fire with source evidence.
@@ -107,8 +134,10 @@ Whether testing on a fresh Atlassian developer site (with Demo Workspace fallbac
 
 ## Documentation & Demo Video
 
+- **Interactive Web Preview (Vercel):** https://shipmind-ai-beta.vercel.app
 - **Demo Video (1080p MP4 with AI Voiceover & Captions, 4m 25s):** [shipmind-ai-demo-1080p.mp4](docs/demo/shipmind-ai-demo-1080p.mp4)
 - **Subtitles / Captions (SRT):** [shipmind-ai-captions.srt](docs/demo/shipmind-ai-captions.srt)
+- **Devpost Submission Copy:** [DEVPOST_SUBMISSION.md](docs/DEVPOST_SUBMISSION.md)
 - [Architecture Guide](docs/ARCHITECTURE.md)
 - [Installation & Deployment Guide](docs/INSTALLATION_AND_DEPLOYMENT.md)
 - [Security & Least-Privilege Model](docs/SECURITY.md)
