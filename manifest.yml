@@ -1,0 +1,251 @@
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
+    memoryMB: 512
+
+permissions:
+  scopes:
+    - storage:app
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - read:confluence-content.summary
+    - read:confluence-content.all
+    - read:confluence-space.summary
+    - search:confluence
+    - read:page:confluence
+    - read:space:confluence
+    - read:graph:issue:jira
+    - read:graph:issue-remote-link:jira
+    - read:graph:project:jira
+    - read:graph:project:atlassian
+    - read:graph:page:confluence
+    - read:graph:goal:atlassian
+    - read:graph:team:atlassian
+    - read:graph:user:atlassian
+    - read:graph:pull-request:external
+
+resources:
+  - key: shipmind-ui
+    path: static/shipmind-ui/build
+
+modules:
+  jira:globalPage:
+    - key: shipmind-global-page
+      resource: shipmind-ui
+      resolver:
+        function: fn-resolver
+      title: SHIPMIND AI
+      layout: native
+      sections:
+        - title: Engineering Intelligence
+          pages:
+            - title: Overview Dashboard
+              route: dashboard
+            - title: Project Intelligence
+              route: projects
+            - title: Issue Investigation
+              route: investigate
+            - title: Risk Analysis
+              route: risks
+        - title: Collective Memory
+          pages:
+            - title: Decision Explorer
+              route: decisions
+            - title: Dependency Explorer
+              route: dependencies
+            - title: AI Agent Console
+              route: agent
+        - title: Governance & Setup
+          pages:
+            - title: Delivery Reports
+              route: reports
+            - title: Settings & Integrations
+              route: settings
+
+  jira:issuePanel:
+    - key: shipmind-issue-panel
+      resource: shipmind-ui
+      resolver:
+        function: fn-resolver
+      title: SHIPMIND Context & Decisions
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  confluence:contentBylineItem:
+    - key: shipmind-confluence-byline
+      resource: shipmind-ui
+      resolver:
+        function: fn-resolver
+      title: SHIPMIND Decisions
+      tooltip: View technical decisions, freshness, and linked Jira work for this page
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  rovo:agent:
+    - key: shipmind-engineering-agent
+      name: SHIPMIND Engineering Agent
+      description: Investigates Jira context, Confluence docs, technical decisions, risks, and dependencies.
+      prompt: |
+        You are SHIPMIND AI, an evidence-based engineering context intelligence agent for Atlassian teams.
+        Always retrieve real context from your available actions before answering.
+        Every finding must cite its source (Jira issue key, Confluence page title/ID, Decision ID, or Teamwork Graph link).
+        Never fabricate issues, decisions, or delivery probabilities.
+        Explain how the Delivery Confidence score is computed from open blockers, dependency risks, stale docs, and decision conflicts.
+        Only execute write actions (such as logging a decision or creating a follow-up issue) when the user explicitly requests it, and validate all inputs carefully.
+      followUpPrompt: Would you like me to investigate another issue, check decision conflicts, or generate a delivery report?
+      conversationStarters:
+        - Investigate context and blockers for a Jira issue
+        - Analyze project risks and delivery confidence score
+        - Find technical decisions and conflicts affecting our work
+        - Explain upstream and downstream dependencies for an issue
+      actions:
+        - investigate-issue-context
+        - analyze-project-risk
+        - find-related-decisions
+        - explain-dependencies
+        - generate-delivery-report
+        - log-engineering-decision
+        - create-mitigation-task
+
+  rovo:mcp:
+    - key: shipmind-mcp-server
+      name: SHIPMIND AI MCP Server
+      tools:
+        - investigate-issue-context
+        - analyze-project-risk
+        - find-related-decisions
+        - explain-dependencies
+        - generate-delivery-report
+
+  action:
+    - key: investigate-issue-context
+      name: Investigate Issue Context
+      function: fn-investigate
+      actionVerb: GET
+      description: Retrieves full engineering context for a Jira issue including summary, linked issues, Confluence docs, technical decisions, dependencies, and Teamwork Graph relationships.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          description: Jira issue key such as ENG-101 or SHIP-12.
+          required: true
+
+    - key: analyze-project-risk
+      name: Analyze Project Risk
+      function: fn-analyze-risk
+      actionVerb: GET
+      description: Analyzes a Jira project for blockers, unresolved dependencies, conflicting decisions, stale documentation, ownership gaps, and computes an explainable Delivery Confidence score.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key such as ENG or SHIP.
+          required: true
+
+    - key: find-related-decisions
+      name: Find Related Decisions
+      function: fn-find-decisions
+      actionVerb: GET
+      description: Searches recorded technical decisions and detects potential conflicts with a topic, Jira issue key, or proposed implementation description.
+      inputs:
+        query:
+          title: Search Query or Issue Key
+          type: string
+          description: Topic, architecture keyword, or Jira issue key to match against decision memory.
+          required: true
+        proposedChange:
+          title: Proposed Implementation Change
+          type: string
+          description: Optional description of a new change to check for conflicts with existing decisions.
+          required: false
+
+    - key: explain-dependencies
+      name: Explain Issue Dependencies
+      function: fn-dependencies
+      actionVerb: GET
+      description: Maps upstream blockers, downstream dependents, circular dependency risks, and cross-project links for a Jira issue or project.
+      inputs:
+        targetKey:
+          title: Issue or Project Key
+          type: string
+          description: Jira issue key (e.g., ENG-101) or project key (e.g., ENG) to inspect dependencies.
+          required: true
+
+    - key: generate-delivery-report
+      name: Generate Delivery Report
+      function: fn-delivery-report
+      actionVerb: GET
+      description: Generates a structured executive delivery intelligence report with confidence breakdown, top risks, decision summary, and recommended actions.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Jira project key to summarize in the delivery report.
+          required: true
+
+    - key: log-engineering-decision
+      name: Log Engineering Decision
+      function: fn-log-decision
+      actionVerb: CREATE
+      description: Records a structured architectural or engineering decision in SHIPMIND Decision Memory linked to a Jira issue or Confluence page.
+      inputs:
+        title:
+          title: Decision Title
+          type: string
+          description: Concise title of the technical decision.
+          required: true
+        rationale:
+          title: Decision Rationale
+          type: string
+          description: Why this decision was selected and trade-offs considered.
+          required: true
+        issueKey:
+          title: Related Jira Issue Key
+          type: string
+          description: Optional Jira issue key linked to this decision.
+          required: false
+        impactArea:
+          title: Impact Area
+          type: string
+          description: Component, service, or domain affected (e.g., Auth, API, Storage).
+          required: false
+
+    - key: create-mitigation-task
+      name: Create Risk Mitigation Issue
+      function: fn-create-task
+      actionVerb: CREATE
+      description: Creates a Jira follow-up task in an authorized project to mitigate an identified delivery risk or resolve stale documentation.
+      inputs:
+        projectKey:
+          title: Jira Project Key
+          type: string
+          description: Target Jira project key where the mitigation task should be created.
+          required: true
+        summary:
+          title: Task Summary
+          type: string
+          description: Short actionable summary for the mitigation task.
+          required: true
+        rationale:
+          title: Risk Evidence and Context
+          type: string
+          description: Supporting evidence and source references justifying the task.
+          required: true
+
+  function:
+    - key: fn-resolver
+      handler: index.handler
+    - key: fn-investigate
+      handler: index.investigateIssueAction
+    - key: fn-analyze-risk
+      handler: index.analyzeProjectRiskAction
+    - key: fn-find-decisions
+      handler: index.findRelatedDecisionsAction
+    - key: fn-dependencies
+      handler: index.explainDependenciesAction
+    - key: fn-delivery-report
+      handler: index.generateDeliveryReportAction
+    - key: fn-log-decision
+      handler: index.logDecisionAction
+    - key: fn-create-task
+      handler: index.createMitigationTaskAction
