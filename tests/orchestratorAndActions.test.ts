@@ -69,7 +69,11 @@ describe('orchestrator, Rovo actions, MCP tools & Teamwork Graph', () => {
       proposedChange: 'use stateful redis session store',
     });
     expect(r3.ok).toBe(true);
-    expect((r3 as any).conflicts.length).toBeGreaterThanOrEqual(1);
+    if ('conflicts' in r3) {
+      expect(r3.conflicts.length).toBeGreaterThanOrEqual(1);
+    } else {
+      throw new Error('Expected conflicts on findRelatedDecisionsAction success response');
+    }
 
     const r4 = await explainDependenciesAction({ targetKey: 'SHIP-102' });
     expect(r4.ok).toBe(true);

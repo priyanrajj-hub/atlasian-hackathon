@@ -99,16 +99,37 @@ const PAGE_LINKS_QUERY = `
   }
 `;
 
+interface TeamworkGraphNode {
+  id?: string;
+  key?: string;
+  summary?: string;
+  title?: string;
+  displayName?: string;
+  name?: string;
+  accountId?: string;
+  __typename?: string;
+  status?: { name?: string } | string;
+}
+
+interface TeamworkGraphConnection {
+  edges?: Array<{ node?: TeamworkGraphNode }>;
+}
+
+type TeamworkGraphQueryData = Record<string, TeamworkGraphConnection | undefined>;
+
 async function runCuratedQuery(
   query: string,
   variables: Record<string, unknown>
-): Promise<{ ok: boolean; data?: Record<string, any>; error?: string }> {
+): Promise<{ ok: boolean; data?: TeamworkGraphQueryData; error?: string }> {
   try {
     const res = await api.asUser().requestTeamworkGraph(query, variables);
     if (!res.ok) {
       return { ok: false, error: `HTTP ${res.status}` };
     }
-    const json = (await res.json()) as { data?: Record<string, any>; errors?: Array<{ message?: string }> };
+    const json = (await res.json()) as {
+      data?: TeamworkGraphQueryData;
+      errors?: Array<{ message?: string }>;
+    };
     if (json.errors && json.errors.length > 0) {
       return {
         ok: false,
@@ -184,7 +205,12 @@ export async function fetchTeamworkGraphInsights(params: {
         assignedWorkItems.push({
           id: String(node.id),
           title: sanitizeUntrustedText(label, 180),
-          status: node.status?.name ? String(node.status.name) : undefined,
+          status:
+            typeof node.status === 'object'
+              ? node.status?.name
+              : node.status
+                ? String(node.status)
+                : undefined,
           nodeType: 'JiraWorkItem',
           relation: 'assigned_to_user',
         });

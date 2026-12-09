@@ -48,7 +48,63 @@ function mapLinkType(
   return 'relates_to';
 }
 
-function mapRawIssue(raw: Record<string, any>, siteOrigin: string): JiraIssueSummary {
+interface RawLinkedIssueRef {
+  key: string;
+  fields?: {
+    summary?: string;
+    status?: { name?: string };
+    priority?: { name?: string };
+  };
+}
+
+interface RawJiraIssueLink {
+  id?: string;
+  type?: {
+    name?: string;
+    outward?: string;
+    inward?: string;
+  };
+  outwardIssue?: RawLinkedIssueRef;
+  inwardIssue?: RawLinkedIssueRef;
+}
+
+interface RawJiraComponent {
+  name?: string;
+}
+
+interface RawJiraIssue {
+  id?: string | number;
+  key: string;
+  self?: string;
+  fields?: {
+    summary?: string;
+    description?: unknown;
+    status?: {
+      name?: string;
+      statusCategory?: { name?: string };
+    };
+    priority?: { name?: string };
+    issuetype?: { name?: string };
+    project?: { key?: string };
+    assignee?: { displayName?: string };
+    reporter?: { displayName?: string };
+    labels?: unknown[];
+    components?: RawJiraComponent[];
+    created?: string;
+    updated?: string;
+    duedate?: string | null;
+    issuelinks?: RawJiraIssueLink[];
+  };
+}
+
+interface RawJiraProject {
+  id: string | number;
+  key: string;
+  name?: string;
+  projectTypeKey?: string;
+}
+
+function mapRawIssue(raw: RawJiraIssue, siteOrigin: string): JiraIssueSummary {
   const fields = raw.fields ?? {};
   const statusName = String(fields.status?.name ?? 'To Do');
   const rawCategory = String(fields.status?.statusCategory?.name ?? 'To Do');
@@ -113,7 +169,7 @@ function mapRawIssue(raw: Record<string, any>, siteOrigin: string): JiraIssueSum
       : [],
     components: Array.isArray(fields.components)
       ? fields.components
-          .map((c: any) => sanitizeUntrustedText(c?.name ?? '', 60))
+          .map((c) => sanitizeUntrustedText(c?.name ?? '', 60))
           .filter(Boolean)
       : [],
     createdAt: String(fields.created ?? new Date().toISOString()),
@@ -131,7 +187,7 @@ export async function fetchJiraProjects(): Promise<JiraProjectSummary[]> {
   if (!response.ok) {
     throw new Error(`Jira project search failed (${response.status})`);
   }
-  const data = (await response.json()) as { values?: Array<Record<string, any>> };
+  const data = (await response.json()) as { values?: RawJiraProject[] };
   return (data.values ?? []).map((p) => ({
     key: String(p.key),
     name: sanitizeUntrustedText(p.name ?? p.key, 120),
@@ -177,7 +233,7 @@ export async function fetchJiraProjectIssues(
     throw new Error(`Jira JQL search failed (${response.status})`);
   }
 
-  const data = (await response.json()) as { issues?: Array<Record<string, any>> };
+  const data = (await response.json()) as { issues?: RawJiraIssue[] };
   return (data.issues ?? []).map((raw) => {
     const selfUrl = typeof raw.self === 'string' ? raw.self : 'https://atlassian.net';
     let origin = 'https://atlassian.net';
@@ -203,7 +259,7 @@ export async function fetchJiraIssue(issueKey: string): Promise<JiraIssueSummary
     throw new Error(`Jira issue lookup for ${issueKey} failed (${response.status})`);
   }
 
-  const raw = (await response.json()) as Record<string, any>;
+  const raw = (await response.json()) as RawJiraIssue;
   let origin = 'https://atlassian.net';
   try {
     if (typeof raw.self === 'string') {

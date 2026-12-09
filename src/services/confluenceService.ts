@@ -23,8 +23,47 @@ function computeAgeDays(isoDate: string): number {
   return Math.max(0, Math.floor((Date.now() - ts) / (1000 * 60 * 60 * 24)));
 }
 
+interface RawConfluenceLabel {
+  name?: string;
+}
+
+interface RawConfluenceContent {
+  id: string | number;
+  title?: string;
+  excerpt?: string;
+  createdAt?: string;
+  body?: {
+    storage?: { value?: string };
+    view?: { value?: string };
+  };
+  version?: {
+    when?: string;
+    by?: { displayName?: string };
+  };
+  history?: {
+    lastUpdated?: { when?: string };
+    createdBy?: { displayName?: string };
+  };
+  space?: {
+    key?: string;
+    name?: string;
+  };
+  _expandable?: {
+    space?: string;
+  };
+  _links?: {
+    webui?: string;
+    base?: string;
+  };
+  metadata?: {
+    labels?: {
+      results?: RawConfluenceLabel[];
+    };
+  };
+}
+
 function mapConfluenceContent(
-  raw: Record<string, any>,
+  raw: RawConfluenceContent,
   staleThresholdDays: number,
   origin: string
 ): ConfluenceDocSummary {
@@ -61,7 +100,7 @@ function mapConfluenceContent(
     linkedIssueKeys: Array.from(issueMatches),
     tags: Array.isArray(raw.metadata?.labels?.results)
       ? raw.metadata.labels.results
-          .map((l: any) => sanitizeUntrustedText(l?.name ?? '', 40))
+          .map((l) => sanitizeUntrustedText(l?.name ?? '', 40))
           .filter(Boolean)
       : [],
     url: `${origin}/wiki${webUi.startsWith('/') ? webUi : `/${webUi}`}`,
@@ -90,7 +129,7 @@ export async function searchConfluencePages(
   }
 
   const data = (await response.json()) as {
-    results?: Array<Record<string, any>>;
+    results?: RawConfluenceContent[];
     _links?: { base?: string };
   };
 
@@ -121,7 +160,7 @@ export async function fetchConfluencePageById(
     throw new Error(`Confluence page ${pageId} fetch failed (${response.status})`);
   }
 
-  const raw = (await response.json()) as Record<string, any>;
+  const raw = (await response.json()) as RawConfluenceContent;
   let origin = 'https://atlassian.net';
   if (raw._links?.base) {
     try {

@@ -24,7 +24,23 @@ import { toSafeErrorMessage, validateIssueKey } from './utils/security';
 
 const resolver = new Resolver();
 
-function extractExecutionContext(req: { context?: Record<string, any> }): ExecutionContext {
+interface ForgeExtensionContext {
+  type?: string;
+  issue?: { key?: string };
+  project?: { key?: string };
+  content?: { id?: string | number };
+}
+
+interface ForgeRequestContext {
+  accountId?: string;
+  cloudId?: string;
+  displayName?: string;
+  installContext?: string;
+  moduleKey?: string;
+  extension?: ForgeExtensionContext;
+}
+
+function extractExecutionContext(req: { context?: ForgeRequestContext }): ExecutionContext {
   const rawCtx = req?.context ?? {};
   return {
     accountId: typeof rawCtx.accountId === 'string' ? rawCtx.accountId : undefined,
@@ -36,8 +52,8 @@ function extractExecutionContext(req: { context?: Record<string, any> }): Execut
 
 resolver.define('getBootContext', async (req) => {
   const ctx = extractExecutionContext(req);
-  const rawCtx = req?.context ?? {};
-  const extension = (rawCtx.extension ?? {}) as Record<string, any>;
+  const rawCtx = (req?.context ?? {}) as ForgeRequestContext;
+  const extension = rawCtx.extension ?? {};
   return {
     moduleKey: extension.type ?? rawCtx.moduleKey ?? 'jira:globalPage',
     issueKey: extension.issue?.key ?? undefined,
@@ -69,7 +85,7 @@ resolver.define('investigateIssue', async (req) => {
   try {
     const payload = (req.payload ?? {}) as { issueKey?: string };
     const ctx = extractExecutionContext(req);
-    const contextIssueKey = (req.context as any)?.extension?.issue?.key;
+    const contextIssueKey = (req.context as ForgeRequestContext | undefined)?.extension?.issue?.key;
     const key = payload.issueKey || contextIssueKey || 'SHIP-101';
     return await investigateIssueContext(key, ctx);
   } catch (err) {
@@ -152,7 +168,7 @@ resolver.define('generateReport', async (req) => {
 resolver.define('getConfluencePageContext', async (req) => {
   try {
     const payload = (req.payload ?? {}) as { pageId?: string };
-    const rawCtx = (req.context ?? {}) as Record<string, any>;
+    const rawCtx = (req.context ?? {}) as ForgeRequestContext;
     const pageId = payload.pageId || String(rawCtx.extension?.content?.id ?? '88001');
     return await getConfluencePageContext(pageId, extractExecutionContext(req));
   } catch (err) {
@@ -224,7 +240,7 @@ resolver.define('askAgentAssistant', async (req) => {
 export const handler = resolver.getDefinitions();
 
 // Rovo Agent & MCP Action Handlers
-function extractActionContext(context?: Record<string, any>): ExecutionContext {
+function extractActionContext(context?: ForgeRequestContext): ExecutionContext {
   return {
     accountId: typeof context?.accountId === 'string' ? context.accountId : undefined,
     cloudId: typeof context?.cloudId === 'string' ? context.cloudId : undefined,
@@ -234,7 +250,7 @@ function extractActionContext(context?: Record<string, any>): ExecutionContext {
 
 export async function investigateIssueAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const issueKey = String(payload?.issueKey ?? '');
@@ -282,7 +298,7 @@ export async function investigateIssueAction(
 
 export async function analyzeProjectRiskAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const projectKey = typeof payload?.projectKey === 'string' ? payload.projectKey : undefined;
@@ -325,7 +341,7 @@ export async function findRelatedDecisionsAction(payload: Record<string, unknown
 
 export async function explainDependenciesAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const targetKey = String(payload?.targetKey ?? '');
@@ -341,7 +357,7 @@ export async function explainDependenciesAction(
 
 export async function generateDeliveryReportAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const projectKey = typeof payload?.projectKey === 'string' ? payload.projectKey : undefined;
@@ -357,7 +373,7 @@ export async function generateDeliveryReportAction(
 
 export async function logDecisionAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const result = await logEngineeringDecision(payload, extractActionContext(context), {
@@ -375,7 +391,7 @@ export async function logDecisionAction(
 
 export async function createMitigationTaskAction(
   payload: Record<string, unknown>,
-  context?: Record<string, any>
+  context?: ForgeRequestContext
 ) {
   try {
     const result = await createMitigationTask(payload, extractActionContext(context));
