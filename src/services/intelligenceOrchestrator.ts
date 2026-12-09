@@ -108,7 +108,19 @@ export async function listAvailableProjects(
     try {
       const liveProjects = await fetchJiraProjects();
       if (liveProjects.length > 0) {
-        return { projects: liveProjects, dataMode: 'live' };
+        const projects =
+          settings.enableDemoFallback && !liveProjects.some((p) => p.key === DEMO_PROJECT_KEY)
+            ? [
+                ...liveProjects,
+                {
+                  key: DEMO_PROJECT_KEY,
+                  name: DEMO_PROJECT_NAME,
+                  id: 'demo-ship',
+                  projectTypeKey: 'software',
+                },
+              ]
+            : liveProjects;
+        return { projects, dataMode: 'live' };
       }
     } catch {
       if (!settings.enableDemoFallback) {
