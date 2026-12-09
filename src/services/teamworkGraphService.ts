@@ -14,7 +14,8 @@ const USER_ASSIGNED_WORK_QUERY = `
         node {
           ... on JiraWorkItem {
             id
-            title
+            key
+            summary
             status {
               name
             }
@@ -33,7 +34,8 @@ const USER_RECENT_WORK_QUERY = `
           __typename
           ... on JiraWorkItem {
             id
-            title
+            key
+            summary
           }
           ... on ConfluencePage {
             id
@@ -50,8 +52,10 @@ const USER_TEAMS_QUERY = `
     atlassianUserInTeams(userId: $userId, first: 10) {
       edges {
         node {
-          id
-          displayName
+          ... on AtlassianTeam {
+            id
+            displayName
+          }
         }
       }
     }
@@ -64,8 +68,6 @@ const USER_PULL_REQUESTS_QUERY = `
       edges {
         node {
           id
-          title
-          status
         }
       }
     }
@@ -77,16 +79,20 @@ const PAGE_LINKS_QUERY = `
     confluencePageLinkedConfluencePages(id: $pageId, first: 10) {
       edges {
         node {
-          id
-          title
+          ... on ConfluencePage {
+            id
+            title
+          }
         }
       }
     }
     confluencePageContributors(id: $pageId, first: 10) {
       edges {
         node {
-          id
-          name
+          ... on AtlassianUser {
+            id
+            accountId
+          }
         }
       }
     }
@@ -171,9 +177,13 @@ export async function fetchTeamworkGraphInsights(params: {
     for (const edge of assignedRes.data.atlassianUserAssignedJiraWorkItems.edges) {
       const node = edge?.node;
       if (node?.id) {
+        const label =
+          node.key && node.summary
+            ? `${node.key}: ${node.summary}`
+            : (node.summary ?? node.title ?? node.key ?? node.id);
         assignedWorkItems.push({
           id: String(node.id),
-          title: sanitizeUntrustedText(node.title ?? node.id, 180),
+          title: sanitizeUntrustedText(label, 180),
           status: node.status?.name ? String(node.status.name) : undefined,
           nodeType: 'JiraWorkItem',
           relation: 'assigned_to_user',
@@ -189,9 +199,13 @@ export async function fetchTeamworkGraphInsights(params: {
     for (const edge of recentRes.data.atlassianUserRecentlyViewed.edges) {
       const node = edge?.node;
       if (node?.id) {
+        const label =
+          node.key && node.summary
+            ? `${node.key}: ${node.summary}`
+            : (node.summary ?? node.title ?? node.key ?? node.id);
         recentlyViewed.push({
           id: String(node.id),
-          title: sanitizeUntrustedText(node.title ?? node.id, 180),
+          title: sanitizeUntrustedText(label, 180),
           nodeType: node.__typename === 'ConfluencePage' ? 'ConfluencePage' : 'JiraWorkItem',
           relation: 'recently_viewed',
         });
@@ -261,7 +275,7 @@ export async function fetchTeamworkGraphInsights(params: {
           if (node?.id) {
             pageContributors.push({
               id: String(node.id),
-              name: sanitizeUntrustedText(node.name ?? node.id, 100),
+              name: sanitizeUntrustedText(node.name ?? node.accountId ?? node.id, 100),
             });
           }
         }
